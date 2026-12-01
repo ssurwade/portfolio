@@ -1,6 +1,6 @@
-# Product portfolio
+# Susmita Surwade · Product portfolio
 
-Live: https://ssurwade.github.io/portfolio/
+Live: https://ssurwade.github.io/portfolio/ · LinkedIn: https://www.linkedin.com/in/susmita-surwade/
 
 Case studies for two working prototypes:
 
