@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Portfolio · ssurwade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a hiring manager scanning two case studies in five minutes
+   IDEA a planning-office review sheet: each prototype is a filed proposal with ruled tables and a verdict in the margin
+   PICTURE one large ruled table comparing the two prototypes, then a weights chart and a guardrail table as evidence
+   COLOUR stone ground, black ink, brick accent for decisions, white panels
+   TYPE Schibsted Grotesk throughout, weights for hierarchy
+   LAYOUT title across the top, ruled table full width beneath; case studies as bands with text beside evidence; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#121110,#eeeae4);--sub:light-dark(#57524c,#a9a29a);--rule:light-dark(#121110,#5c5650);--soft:light-dark(#d2cdc6,#38332e);--brick:light-dark(#c8371e,#f06a4f);--tint:light-dark(#f6e3de,#3a211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rule)}
+nav.top .wrap{display:flex;gap:6px 22px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap;max-width:none}
+nav.top b{margin-right:auto;font-weight:800}
+nav.top a{text-decoration:none;font-weight:500;color:var(--sub);padding:6px 0}
+nav.top a:hover{color:var(--ink)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:19px;color:var(--sub);max-width:62ch}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.note{border-left:3px solid var(--brick);padding:4px 0 4px 16px;font-size:15.5px}
+.note p{margin:0}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--soft)}
+thead th{border-bottom:2px solid var(--rule);font-size:15px}
+tbody th{font-weight:600;width:16%;color:var(--sub);font-size:15px}
+.big thead th{font-size:20px;font-weight:800;padding-block:16px}
+.big thead th small{display:block;font-size:14px;font-weight:500;color:var(--sub)}
+.verdict{color:var(--brick);font-weight:700}
+.ruled{border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);font-weight:600;text-decoration:none;background:var(--panel)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.case{border-top:2px solid var(--rule)}
+.case-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:28px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15.5px;margin:0}
+.facts dt{color:var(--sub)}.facts dd{margin:0;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;margin-bottom:28px}
+.panel{background:var(--panel);padding:22px;border-top:2px solid var(--rule)}
+ol.dec,ul.plain{margin:0;padding-left:20px}
+ol.dec li,ul.plain li{margin-bottom:10px}
+ol.dec li::marker{color:var(--brick);font-weight:700}
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--soft);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar.hot .t i{background:var(--brick)}
+.bar.neg .t i{background:var(--sub)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{font-size:14px;color:var(--sub);margin-top:10px}
+figure{margin:0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--soft)}
+figcaption{font-size:14px;color:var(--sub);margin-top:8px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:28px}
+.scroll{overflow-x:auto}
+.pri{font-weight:700;white-space:nowrap}
+.pri.p0{color:var(--brick)}
+.ai{background:var(--tint);padding:24px;margin-bottom:28px}
+.ai h3{color:var(--brick)}
+.ai .two{margin:0}
+.roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+code{font-size:14px;background:var(--soft);padding:1px 5px;overflow-wrap:anywhere}
+footer{border-top:2px solid var(--rule);font-size:15px;color:var(--sub)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
+@media(max-width:900px){.intro,.case-head{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:720px){.two,.shots,.roles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ table{font-size:14px}th,td{padding:8px 6px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft)}
+ .stack td,.stack tbody th{display:block;border:0;padding:3px 0;width:auto}
+ .stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--sub);font-weight:600}
+ .bar{grid-template-columns:minmax(0,1fr) 3em}.bar .t{grid-column:1/-1;grid-row:2}
+ nav.top a.opt{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections"><div class="wrap">
+  <b>ssurwade · product portfolio</b>
+  <a href="#overview">Overview</a>
+  <a href="#use-it-up">Use-It-Up</a>
+  <a href="#major-explore">Major Explore</a>
+  <a href="#how-i-work" class="opt">How I work</a>
+</div></nav>
+
+<header class="band" id="overview"><div class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Two working prototypes, built to show how I make product decisions</h1>
+      <p class="lede">A dinner planner that cooks what's about to spoil, and a guided tool that helps high-school students explore college majors. Both are live, open source and documented down to the scoring rules.</p>
+    </div>
+    <div class="note">
+      <p><strong>Read this first.</strong> Neither prototype calls an AI model today. Both run on explicit, testable rules. That was a deliberate choice: I designed the decision logic, the explanations and the human review step first, so a model can be added where it helps and checked where it could do harm. Each case study ends with that plan.</p>
+    </div>
+  </div>
+
+  <div class="scroll ruled">
+  <table class="big stack">
+    <thead><tr><th></th><th>Use-It-Up<small>Weekly dinner planner for couples</small></th><th>Major Explore<small>College-major exploration for high-school students</small></th></tr></thead>
+    <tbody>
+      <tr><th>Problem</th><td data-l="Use-It-Up">Food bought with good intentions goes off before anyone plans around it.</td><td data-l="Major Explore">Students pick majors from a few impressions, and most tools hand them a "match score" they can't question.</td></tr>
+      <tr><th>Core bet</th><td data-l="Use-It-Up">Plan the whole week around the soonest-to-spoil items, then buy only what's missing.</td><td data-l="Major Explore">Explain every suggestion in the student's own words, then let small real-world tries revise the list.</td></tr>
+      <tr><th>Decision logic</th><td data-l="Use-It-Up">Greedy weighted scoring, weights documented and unit-tested.</td><td data-l="Major Explore">Rule-based scoring plus a "worth a try" slot for an area the student hasn't tried yet.</td></tr>
+      <tr><th>Trust and safety</th><td data-l="Use-It-Up">Spoilage outranks taste by design; exclusions are hard filters.</td><td data-l="Major Explore">Wording guardrails, plus a reviewer console where a person approves, edits or rejects each sentence.</td></tr>
+      <tr><th>Where AI fits next</th><td data-l="Use-It-Up" class="verdict">Turning messy fridge notes into structured items, with a confirm step.</td><td data-l="Major Explore" class="verdict">Drafting reasons, constrained to quote the student and checked by the existing guardrails.</td></tr>
+      <tr><th>Status</th><td data-l="Use-It-Up">3 screens working, state saved in the browser, placeholder recipes.</td><td data-l="Major Explore">9 student screens + reviewer console; job and pay data not yet wired in.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></header>
+
+<!-- ============ USE-IT-UP ============ -->
+<section class="band case" id="use-it-up"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <h2>Use-It-Up: dinners built around what's about to go off</h2>
+      <p class="lede">List what's going off, get 3–5 dinners that use the soonest-to-spoil first, and one shopping list with only what's missing.</p>
+      <div class="links">
+        <a class="btn solid" href="https://ssurwade.github.io/Meal-Planner/">Try the live prototype</a>
+        <a class="btn" href="https://github.com/ssurwade/Meal-Planner">Source and README</a>
+      </div>
+    </div>
+    <dl class="facts">
+      <dt>User</dt><dd>Couples who cook most weeknights and shop once a week</dd>
+      <dt>Job to be done</dt><dd>"Use what we already bought before it goes off, without planning every night"</dd>
+      <dt>Screens</dt><dd>Quick-add → Weekly plan → Shopping list</dd>
+      <dt>Stack</dt><dd>React, TypeScript, Vite, Vitest; GitHub Pages</dd>
+    </dl>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Product decisions I'd defend in a review</h3>
+      <ol class="dec">
+        <li><strong>A typed list, not fridge photos.</strong> Photos miss items and amounts. Typing 5–10 items takes under a minute and never guesses wrong.</li>
+        <li><strong>Plan the week, not one recipe.</strong> Dinners share ingredients, so half a bunch of cilantro gets used, not thrown out.</li>
+        <li><strong>Spoilage beats preference, on purpose.</strong> One item that goes off today (score 9) outweighs a favourite cuisine (5). Preferences decide between dinners but never leave food to spoil.</li>
+        <li><strong>Meat and fish are single-use.</strong> A second dinner that needs chicken puts chicken on the list; herbs, yogurt and veg can be shared.</li>
+        <li><strong>Loose matching for fridge items, strict for pantry staples.</strong> "Peppers" matches bell peppers, but the spice "pepper" never counts as bell peppers.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>How one dinner is scored</h3>
+      <div class="bars" id="w"></div>
+      <p class="cap">Points per dinner from <code>WEIGHTS</code> in <code>planner.ts</code>. The going-off weight (3) is multiplied by urgency: today 3, in 2–3 days 2, this week 1. At-home ingredients add 0.6 each, capped at 3.</p>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>What's deliberately out of scope</h3>
+      <ul class="plain">
+        <li>No accounts or backend: everything is saved in the browser, and nothing syncs between two partners' phones yet.</li>
+        <li>No quantity tracking: the planner knows <em>whether</em> you have something, not how much.</li>
+        <li>About 34 placeholder dinners, written only to test the planner. They are not tested or sourced recipes and must be replaced before launch.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Validation so far and next test</h3>
+      <p>Informal feedback only; no structured testing yet. The next step is a two-week diary study with 8–10 couples, measuring:</p>
+      <ul class="plain">
+        <li><strong>Going-off items used:</strong> share of listed items that end up in a cooked dinner (the north-star metric)</li>
+        <li><strong>Plan acceptance:</strong> swaps per plan, and plans kept unchanged</li>
+        <li><strong>Time to plan:</strong> seconds from first item to shopping list</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ai">
+    <h3>Where AI fits next, and where it doesn't</h3>
+    <div class="two">
+      <div>
+        <p><strong>Add a model for messy input.</strong> Let people type or say "half a bag of spinach, chicken from Sunday, some coriander" and have an LLM turn it into structured items with a spoil date. They confirm before anything is planned.</p>
+        <p><strong>Evaluate it:</strong> a labelled set of real fridge notes, scored on item, amount and freshness accuracy, plus a target for how often people correct the result in the confirm step.</p>
+      </div>
+      <div>
+        <p><strong>Keep rules where mistakes are costly.</strong> Dietary and allergy exclusions stay hard filters, never model judgment. Recipes come from a licensed, tested catalog, not generated, so no one cooks an untested recipe.</p>
+        <p><strong>Possible later:</strong> model-suggested substitutions ("no feta? use halloumi"), shown as suggestions the person accepts.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Backlog, as I'd hand it to the team</h3>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Priority</th><th>Story</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Priority" class="pri p0">P0</td><td data-l="Story">Replace the placeholder catalog with licensed, tested recipes</td><td data-l="Acceptance criteria">Every recipe has a source, a method and a tested cooking time; planner tests still pass</td></tr>
+      <tr><td data-l="Priority" class="pri p0">P0</td><td data-l="Story">Add common allergens (nuts, gluten, shellfish, egg) as hard exclusions</td><td data-l="Acceptance criteria">An excluded ingredient never appears in a plan or list; a test covers each allergen</td></tr>
+      <tr><td data-l="Priority" class="pri">P1</td><td data-l="Story">Share one plan and list between two partners</td><td data-l="Acceptance criteria">A tick on one phone shows on the other within a few seconds</td></tr>
+      <tr><td data-l="Priority" class="pri">P2</td><td data-l="Story">Free-text and voice quick-add (LLM), with a confirm step</td><td data-l="Acceptance criteria">Meets accuracy targets on the labelled set; nothing is planned until the person confirms</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ============ MAJOR EXPLORE ============ -->
+<section class="band case" id="major-explore"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <h2>Major Explore: suggestions a student can question</h2>
+      <p class="lede">A guided intake, an explainable shortlist of three, side-by-side comparison, small real-world tries, reflection, a revised shortlist and a printable one-pager.</p>
+      <div class="links">
+        <a class="btn solid" href="https://ssurwade.github.io/major-explore/">Try the live prototype</a>
+        <a class="btn" href="https://github.com/ssurwade/major-explore">Source and README</a>
+      </div>
+    </div>
+    <dl class="facts">
+      <dt>User</dt><dd>High-school students choosing what to study; counsellors as reviewers</dd>
+      <dt>Job to be done</dt><dd>"Help me find a few options worth testing, and tell me why"</dd>
+      <dt>Flow</dt><dd>Intake → Check answers → Shortlist → Compare → Try it → Reflect → What changed → One-pager</dd>
+      <dt>Stack</dt><dd>React, Vite; GitHub Pages</dd>
+    </dl>
+  </div>
+
+  <div class="shots">
+    <figure><img src="shortlist.jpg" alt="Shortlist screen: three option cards with reasons quoted from the student, heads-up notes and questions to find out" loading="lazy" width="1400" height="897"><figcaption>Shortlist: every reason quotes the student, and every option comes with a heads-up and a question to test.</figcaption></figure>
+    <figure><img src="revised.jpg" alt="What changed screen: before and after lists of majors with a reason for each change" loading="lazy" width="1400" height="897"><figcaption>What changed: after reflection, each option is kept, moved up, removed or added, with a reason. Nothing changes until the student says yes.</figcaption></figure>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Product decisions I'd defend in a review</h3>
+      <ol class="dec">
+        <li><strong>Reasons grounded in the student's words.</strong> "Because you said…" quotes their answers, so a student can check the reasoning and push back.</li>
+        <li><strong>No match scores.</strong> A percentage implies certainty no one has. Options are framed as "first guesses, not final answers."</li>
+        <li><strong>A "worth a try" slot.</strong> One of three options comes from an area the student hasn't tried yet, so the tool doesn't only reflect what they already know.</li>
+        <li><strong>Every option has a heads-up.</strong> If a major needs something the student said they dislike (often maths), the card says so.</li>
+        <li><strong>A person in the loop.</strong> A separate reviewer console lists each generated sentence with what it's based on; a reviewer approves, edits or rejects it.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>Wording guardrails in the reviewer console</h3>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Rule</th><th>Blocks, for example</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Rule">Match-strength language</td><td data-l="Blocks">"strong match", "perfect fit"</td></tr>
+          <tr><td data-l="Rule">Percent or score</td><td data-l="Blocks">"92% match"</td></tr>
+          <tr><td data-l="Rule">Certainty claim</td><td data-l="Blocks">"you will love", "you should major"</td></tr>
+          <tr><td data-l="Rule">Pay as ranking</td><td data-l="Blocks">"highest salary"</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="cap">A flagged field can't be marked reviewed until it's edited or rejected. From <code>GUARDRAILS</code> in <code>engine.js</code>.</p>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Known gaps, stated plainly</h3>
+      <ul class="plain">
+        <li>Typical pay and data dates still show placeholders until the public-data import (O*NET, BLS, College Scorecard) is connected.</li>
+        <li>Student and reviewer views share data only in the same browser. A real pilot needs a backend.</li>
+        <li>Review is optional for now: students see options right away, and a reviewer's edit replaces what they see.</li>
+        <li>The users are minors, so a privacy review comes before any pilot that stores their answers.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Validation so far and next test</h3>
+      <p>Informal feedback only; no structured testing yet. Next: moderated sessions with 6–8 students and 2 counsellors, measuring:</p>
+      <ul class="plain">
+        <li><strong>Reason recognition:</strong> can the student say why each option was suggested?</li>
+        <li><strong>Try-it completion:</strong> share of students who finish at least one real-world activity</li>
+        <li><strong>Reviewer effort:</strong> share of sentences approved unchanged, and minutes per student</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ai">
+    <h3>Where AI fits next, and where it doesn't</h3>
+    <div class="two">
+      <div>
+        <p><strong>Add a model for richer reasons.</strong> Today, sentences are assembled from templates and keyword matches. An LLM could read the student's free text and draft better reasons, but only if every quoted phrase can be found word for word in what they wrote. Anything that fails that check, or trips a guardrail, goes to the reviewer.</p>
+      </div>
+      <div>
+        <p><strong>Evaluate it:</strong> a set of sample intakes scored on grounding (does each quote exist in the input?), guardrail violations, and counsellor ratings against the rule-based version. <strong>Keep rules for facts:</strong> pay and job data come from public datasets with dates, never from the model.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Backlog, as I'd hand it to the team</h3>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Priority</th><th>Story</th><th>Acceptance criteria</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Priority" class="pri p0">P0</td><td data-l="Story">Import O*NET, BLS and College Scorecard data for each major</td><td data-l="Acceptance criteria">No placeholder text on any screen; every figure shows its source and date</td></tr>
+      <tr><td data-l="Priority" class="pri p0">P0</td><td data-l="Story">Privacy review and backend for student data</td><td data-l="Acceptance criteria">Data handling for minors signed off before any school pilot</td></tr>
+      <tr><td data-l="Priority" class="pri">P1</td><td data-l="Story">Shared reviewer queue across students</td><td data-l="Acceptance criteria">A counsellor sees every pending shortlist and can release it</td></tr>
+      <tr><td data-l="Priority" class="pri">P2</td><td data-l="Story">LLM-drafted reasons behind the grounding check</td><td data-l="Acceptance criteria">Zero ungrounded quotes on the eval set; counsellors rate them at least as useful as the templates</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ============ HOW I WORK ============ -->
+<section class="band case" id="how-i-work"><div class="wrap">
+  <h2>How I work, and what these show for AI product roles</h2>
+  <p class="lede">Both prototypes were built with Claude Code. Using an AI coding agent meant I could test ideas as working software in days instead of writing specs and waiting. The product calls on this page are the parts I'd want to be judged on: what to rank, what to explain, what to block and what to leave out.</p>
+  <div class="roles">
+    <div class="panel">
+      <h3>For an AI product manager role</h3>
+      <ul class="plain">
+        <li>Frames the problem and the bet before the solution</li>
+        <li>Decides where a model adds value and where rules must stay</li>
+        <li>Designs for trust: grounded explanations, no false precision, a human review step</li>
+        <li>Defines evals and success metrics before adding AI</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>For an AI product owner role</h3>
+      <ul class="plain">
+        <li>Turns decisions into prioritised stories with testable acceptance criteria</li>
+        <li>Puts launch blockers first (licensed content, data sources, privacy)</li>
+        <li>Writes down known limits instead of hiding them</li>
+        <li>Ships working software in small, reviewable steps</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Use-It-Up: <a href="https://ssurwade.github.io/Meal-Planner/">live</a> · <a href="https://github.com/ssurwade/Meal-Planner">code</a></span>
+  <span>Major Explore: <a href="https://ssurwade.github.io/major-explore/">live</a> · <a href="https://github.com/ssurwade/major-explore">code</a></span>
+  <span>GitHub: <a href="https://github.com/ssurwade">github.com/ssurwade</a></span>
+</div></footer>
+
+<script>
+{
+  const rows = [
+    {l:'Going-off item, today', v:9, c:'hot'},
+    {l:'Going-off item, 2–3 days', v:6, c:'hot'},
+    {l:'Favourite cuisine', v:5, c:''},
+    {l:'Going-off item, this week', v:3, c:'hot'},
+    {l:'Already at home (max)', v:3, c:''},
+    {l:'Each thing to buy', v:-0.4, c:'neg'}
+  ];
+  const max = 9;
+  document.getElementById('w').innerHTML = rows.map(r =>
+    `<div class="bar ${r.c}"><span>${r.l}</span><span class="t"><i style="width:${Math.abs(r.v)/max*100}%"></i></span><b>${r.v>0?'+':'−'}${Math.abs(r.v)}</b></div>`
+  ).join('');
+}
+</script>
+</body>
+</html>
