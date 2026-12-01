@@ -255,10 +255,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
           <tr><td data-l="Rule">Percent or score</td><td data-l="Blocks">"92% match"</td></tr>
           <tr><td data-l="Rule">Certainty claim</td><td data-l="Blocks">"you will love", "you should major"</td></tr>
           <tr><td data-l="Rule">Pay as ranking</td><td data-l="Blocks">"highest salary"</td></tr>
+          <tr><td data-l="Rule">Off-topic reason <em>(added after testing)</em></td><td data-l="Blocks">a biology reason saved on the Graphic Design card</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="cap">A flagged field can't be marked reviewed until it's edited or rejected. From <code>GUARDRAILS</code> in <code>engine.js</code>.</p>
+      <p class="cap">A flagged field can't be marked reviewed until it's edited or rejected. From <code>GUARDRAILS</code> and <code>topicCheck</code> in <code>engine.js</code>.</p>
+    </div>
+  </div>
+
+  <div class="ai" style="background:var(--panel);border-top:2px solid var(--rule)">
+    <h3>What testing taught me: the human reviewer can add errors too</h3>
+    <div class="two">
+      <div>
+        <p>While testing the reviewer console, I saved an edit on the Graphic Design card that described the student's interest in biology. Every wording guardrail passed, because the sentence was polite and made no claims. The student would have seen it under "Because you said…" as if it were their own words.</p>
+      </div>
+      <div>
+        <p><strong>What I changed:</strong> a topic check now blocks a reason that talks about a different subject than its option, the reviewer sees the generated text beside any edit, and edited reasons appear to the student as a labelled reviewer note, separate from their own words. <strong>The lesson:</strong> a human in the loop is a component to design and test, not a guarantee.</p>
+      </div>
     </div>
   </div>
 
